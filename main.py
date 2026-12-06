@@ -6,7 +6,7 @@ tells themselves right before shipping on a Friday.
 
 import os
 
-LINE = "Ship it \u2014 if it breaks over the weekend, by Monday it'll be legacy code and somebody else's problem."
+LINE = "The tests pass on my machine, it's just a one-line change, and I'll watch the dashboards all weekend \u2014 ship it."
 
 
 def main():
@@ -15,6 +15,8 @@ def main():
     text = LINE
     assert 1 <= len(text) <= 140, f"line must be 1-140 chars, got {len(text)}"
     assert text.strip(), "line must not be only whitespace"
+    assert text == text.strip(), "line must not have leading/trailing whitespace"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
